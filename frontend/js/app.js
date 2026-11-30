@@ -31,7 +31,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const formAlumno = document.getElementById("formAlumno");
 
     // URL base de la API de FastAPI
-    const API_URL = "[https://sistema-de-control-de-asistencia-biometrico-e5e6e.containers.snapdeploy.app](https://sistema-de-control-de-asistencia-biometrico-e5e6e.containers.snapdeploy.app)";
+    const API_URL = "https://sistema-de-control-de-asistencia-biometrico-e5e6e.containers.snapdeploy.app";
 
     // ==========================================
     // 1. CONTROL DE CÁMARA WEB
