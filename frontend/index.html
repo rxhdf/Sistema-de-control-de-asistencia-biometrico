@@ -108,6 +108,21 @@
 
         </div>
     </main>
+    <div class="card shadow-sm p-4 mt-4">
+    <h5 class="fw-bold mb-3">Alta de Nuevo Alumno</h5>
+    <form id="formAlumno" class="d-flex flex-column gap-3">
+        <div>
+            <label class="form-label fw-semibold">Nombre Completo</label>
+            <input type="text" id="nombreAlumno" class="form-control" required>
+        </div>
+        <div>
+            <label class="form-label fw-semibold">Fotografía del Rostro</label>
+            <input type="file" id="fotoAlumno" class="form-control" accept="image/*" required>
+        </div>
+        <button type="submit" class="btn btn-primary">Registrar en el Sistema</button>
+    </form>
+    </div>
+
 
     <!-- Lógica JavaScript -->
     <script src="js/app.js"></script>

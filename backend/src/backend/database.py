@@ -3,47 +3,52 @@
    Proyecto: Control Biométrico
    Sistema de Diseño: Institutional Excellence
    Archivo: database.py
-   Propósito: Configuración de la base de datos SQLite y gestión de tablas
+   Propósito: Configuración de la base de datos SQLite para asistencias y cliente Supabase
    Fecha: Noviembre 2026
 ==========================================================================
 """
 
 import sqlite3
 from pathlib import Path
+import os
+from supabase import create_client, Client
+from dotenv import load_dotenv
 
-# Definir la ruta de la base de datos (se ubicará en la raíz del proyecto backend)
+# Definir la ruta de la base de datos SQLite local (para las asistencias)
 DB_PATH = Path(__file__).resolve().parent.parent.parent / "asistencia.db"
+
+load_dotenv()
+
+SUPABASE_URL = os.getenv("SUPABASE_URL")
+SUPABASE_KEY = os.getenv("SUPABASE_KEY")
+
+# Cliente oficial de Supabase para la nube
+supabase: Client = create_client(SUPABASE_URL, SUPABASE_KEY)
+
 
 def obtener_conexion():
     """Establece y devuelve una conexión con la base de datos SQLite."""
     conn = sqlite3.connect(DB_PATH)
-    conn.row_factory = sqlite3.Row  # Permite acceder a las columnas por nombre (diccionarios)
+    conn.row_factory = sqlite3.Row  # Permite acceder a las columnas por nombre
     return conn
 
 def inicializar_base_datos():
-    """Crea las tablas 'alumnos' y 'asistencias' si no existen en la base de datos."""
+    """Crea la tabla 'asistencias' en SQLite si no existe."""
     conn = obtener_conexion()
     cursor = conn.cursor()
 
-    # 1. Tabla de alumnos (Padrón biométrico con nombre y ruta de referencia)
-    cursor.execute("""
-        CREATE TABLE IF NOT EXISTS alumnos (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            nombre_completo TEXT NOT NULL,
-            foto_referencia TEXT NOT NULL
-        )
-    """)
-
-    # 2. Tabla de registros de asistencia (Relacionada con alumnos)
+    # Tabla de registros de asistencia local
+    # Guardamos el ID del alumno (traído de Supabase) y su nombre para mayor facilidad
     cursor.execute("""
         CREATE TABLE IF NOT EXISTS asistencias (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
-            alumno_id INTEGER NOT NULL,
-            fecha_hora TEXT NOT NULL,
-            FOREIGN KEY (alumno_id) REFERENCES alumnos (id)
+            alumno_id TEXT NOT NULL,
+            nombre_alumno TEXT NOT NULL,
+            fecha_hora TEXT NOT NULL
         )
     """)
-    # 3. Tabla de usuarios
+
+    # Tabla de usuarios del sistema (login administrativo)
     cursor.execute("""
         CREATE TABLE IF NOT EXISTS usuarios (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
