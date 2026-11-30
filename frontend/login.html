@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIGE - Acceso Administrativo</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Estilos Institucionales -->
+    <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body class="bg-light d-flex align-items-center justify-content-center vh-100">
+
+    <div class="container" style="max-width: 400px;">
+        <div class="inst-card shadow-sm">
+            <div class="inst-card-header text-center py-4">
+                <h3 class="inst-card-title mb-1">SIGE Biométrico</h3>
+                <p class="inst-card-desc mb-0">Panel de Control Administrativo</p>
+            </div>
+            <div class="inst-card-body p-4">
+                <form id="loginForm" class="d-flex flex-column gap-3">
+                    <div>
+                        <label for="username" class="form-label fw-semibold">Usuario</label>
+                        <input type="text" id="username" class="form-control" placeholder="Ej. admin" required>
+                    </div>
+                    <div>
+                        <label for="password" class="form-label fw-semibold">Contraseña</label>
+                        <input type="password" id="password" class="form-control" placeholder="••••••••" required>
+                    </div>
+                    <button type="submit" class="btn-inst-primary w-100 mt-2">Ingresar al Sistema</button>
+                </form>
+                <div id="loginAlerta" class="inst-alert mt-3 d-none"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script de Autenticación -->
+    <script>
+        const API_URL = "http://localhost:8000";
+        const loginForm = document.getElementById("loginForm");
+        const loginAlerta = document.getElementById("loginAlerta");
+
+        loginForm.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const usernameInput = document.getElementById("username").value;
+            const passwordInput = document.getElementById("password").value;
+
+            const formData = new URLSearchParams();
+            formData.append("username", usernameInput);
+            formData.append("password", passwordInput);
+
+            try {
+                const response = await fetch(`${API_URL}/api/login`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+                    body: formData
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    localStorage.setItem("sige_token", data.access_token);
+                    loginAlerta.textContent = "¡Acceso concedido! Redirigiendo...";
+                    loginAlerta.className = "inst-alert success mt-3";
+                    loginAlerta.classList.remove("d-none");
+
+                    setTimeout(() => {
+                        window.location.href = "index.html"; // Redirigir al panel principal
+                    }, 800);
+                } else {
+                    loginAlerta.textContent = data.detail || "Usuario o contraseña incorrectos.";
+                    loginAlerta.className = "inst-alert error mt-3";
+                    loginAlerta.classList.remove("d-none");
+                }
+            } catch (error) {
+                console.error("Error:", error);
+                loginAlerta.textContent = "Error de conexión con el servidor.";
+                loginAlerta.className = "inst-alert error mt-3";
+                loginAlerta.classList.remove("d-none");
+            }
+        });
+    </script>
+</body>
+</html>

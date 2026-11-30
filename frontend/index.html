@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Control de Asistencia Biométrico</title>
+    <!-- Tipografía Oficial: Public Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Bootstrap 5 Grid & Utilities -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Hoja de Estilos Institutional Excellence -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    
+    <!-- Navegación Superior Institucional -->
+    <!-- Barra Superior Institucional -->
+    <nav class="navbar navbar-expand-lg inst-navbar border-bottom px-4 py-3 bg-white shadow-sm mb-4">
+        <div class="container-fluid d-flex justify-content-between align-items-center">
+            <!-- Título / Logo del Sistema -->
+            <span class="navbar-brand fw-bold text-dark fs-5"> Control Biométrico</span>
+            </span>
+
+            <!-- Botón de Cerrar Sesión -->
+            <button id="btnLogout" class="btn btn-outline-danger btn-sm px-3 py-2 fw-semibold d-flex align-items-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-box-arrow-right" viewBox="0 0 16 16">
+                    <path fill-rule="evenodd" d="M10 12.5a.5.5 0 0 1-.5.5h-8a.5.5 0 0 1-.5-.5v-9a.5.5 0 0 1 .5-.5h8a.5.5 0 0 1 .5.5v2a.5.5 0 0 0 1 0v-2A1.5 1.5 0 0 0 9.5 2h-8A1.5 1.5 0 0 0 0 3.5v9A1.5 1.5 0 0 0 1.5 14h8a1.5 1.5 0 0 0 1.5-1.5v-2a.5.5 0 0 0-1 0v2z"/>
+                    <path fill-rule="evenodd" d="M15.854 8.354a.5.5 0 0 0 0-.708l-3-3a.5.5 0 0 0-.708.708L14.293 7.5H5.5a.5.5 0 0 0 0 1h8.793l-2.147 2.146a.5.5 0 0 0 .708.708l3-3z"/>
+                </svg>
+                Cerrar Sesión
+            </button>
+        </div>
+    </nav>
+    <!-- Contenedor Principal (Grid 12 Columnas, Max-Width 1280px) -->
+    <main class="container-xl my-4 px-3 px-md-4 flex-grow-1">
+        <div class="row g-4">
+            
+            <!-- Columna Izquierda (5 cols): Terminal de Captura Biométrica -->
+            <div class="col-lg-5">
+                <section class="inst-card h-100 d-flex flex-column">
+                    <div class="inst-card-header">
+                        <h2 class="inst-card-title mb-1">Terminal de Verificación</h2>
+                        <p class="inst-card-desc mb-0">Posiciónese frente a la cámara para el registro automático.</p>
+                    </div>
+                    
+                    <div class="inst-card-body flex-grow-1 d-flex flex-column justify-content-between">
+                        <!-- Marco de Cámara -->
+                        <div class="camera-container mb-4">
+                            <video id="videoFeed" autoplay playsinline class="w-100"></video>
+                            <canvas id="canvasCapture" style="display: none;"></canvas>
+                        </div>
+
+                        <div>
+                            <!-- Botón Primario Institutional Red -->
+                            <button id="btnCapturar" class="btn-inst-primary w-100 mb-3">
+                                Registrar Asistencia
+                            </button>
+
+                            <!-- Contenedor de Alertas Dinámicas -->
+                            <div id="alertaEstado" class="inst-alert d-none" role="alert"></div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Columna Derecha (7 cols): Bitácora en Tiempo Real -->
+            <div class="col-lg-7">
+                <section class="inst-card h-100 d-flex flex-column">
+                    <div class="inst-card-header d-flex justify-content-between align-items-start flex-wrap gap-2">
+                        <div>
+                            <h2 class="inst-card-title mb-1">Bitácora de Asistencias</h2>
+                            <p class="inst-card-desc mb-0">Historial sincronizado en tiempo real con la base de datos.</p>
+                        </div>
+                        <span class="count-badge" id="contadorRegistros">0 Registros</span>
+                    </div>
+                    
+                    <div class="inst-card-body flex-grow-1 d-flex flex-column">
+                        <!-- Tabla de Datos con Scroll Interno -->
+                        <div class="inst-table-wrapper flex-grow-1 mb-3">
+                            <table class="inst-table w-100">
+                                <thead>
+                                    <tr>
+                                        <th>Nombre del Alumno</th>
+                                        <th class="text-end">Fecha y Hora</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tablaAsistenciasBody">
+                                    <tr>
+                                        <td colspan="2" class="text-center py-5 text-muted-inst">
+                                            Esperando registros de asistencia...
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Botón Secundario de Exportación -->
+                        <div class="d-flex justify-content-end">
+                            <button id="btnExportar" class="btn-inst-secondary w-100 w-sm-auto">
+                                Exportar Reporte (CSV)
+                            </button>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Lógica JavaScript -->
+    <script src="js/app.js"></script>
+</body>
+</html>
