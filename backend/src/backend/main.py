@@ -12,7 +12,7 @@ import os
 from fastapi import FastAPI, UploadFile, File, HTTPException, Depends, status, Form
 from fastapi.middleware.cors import CORSMiddleware
 from datetime import datetime, timedelta
-from backend.database import inicializar_base_datos, obtener_conexion, supabase
+from .database import inicializar_base_datos, obtener_conexion, supabase
 from backend.recognizer import identificar_rostros_en_frame
 from jose import JWTError, jwt
 from passlib.context import CryptContext
