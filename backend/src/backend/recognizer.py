@@ -1,6 +1,6 @@
 import numpy as np
 import face_recognition
-from backend.database import supabase
+from .database import supabase
 
 def cargar_rostros_autorizados():
     """
