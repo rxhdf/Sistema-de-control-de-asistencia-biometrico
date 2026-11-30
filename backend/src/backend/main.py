@@ -45,7 +45,7 @@ app = FastAPI(
 # Configurar CORS para permitir peticiones desde cualquier origen (Frontend HTML/JS)
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # En producción se recomienda restringir a dominios específicos
+    allow_origins=["*"],  # O pon la URL específica de tu frontend desplegado
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
